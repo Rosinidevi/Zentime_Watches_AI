@@ -1,6 +1,8 @@
+
 frappe.ui.form.on("Sales Order", {
     refresh(frm) {
-        if (frm.is_new() || frm.doc.docstatus !== 0 ||!frm.doc.custom_required_advance) return;
+        if (frm.is_new() || frm.doc.docstatus !== 0 ||
+            !frm.doc.custom_required_advance) return;
         frm.add_custom_button("Make Advance Payment", async () => {
             if (frm.is_dirty())
                 return frappe.msgprint("Save the Sales Order first.");
@@ -18,7 +20,35 @@ frappe.ui.form.on("Sales Order", {
             }, doc => {
                 doc.custom_advance_payment_order = frm.doc.name;
                 doc.paid_amount = doc.received_amount = message.pending;
+
             });
         });
+    }
+});
+
+
+// AI
+frappe.ui.form.on('Sales Order', {
+    refresh(frm) {
+
+        console.log("Print Summary Loaded");
+
+        if (!frm.is_new() && frm.doc.custom_is_customized) {
+
+            frm.add_custom_button('Print Summary', () => {
+
+                if (frm.is_dirty())
+                    return frappe.msgprint("Save the Sales Order first.");
+
+                window.open(
+                    '/printview?doctype=Sales%20Order' +
+                    '&name=' + encodeURIComponent(frm.doc.name) +
+                    '&format=Customization%20Print%20Summary' +
+                    '&no_letterhead=1',
+                    '_blank'
+                );
+
+            });
+        }
     }
 });

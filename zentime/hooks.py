@@ -281,22 +281,25 @@ app_license = "mit"
 
 doc_events = {
     "Job Card": {
-        "validate": "zentime.overrides.job_card.validate_downtime"
+        "before_validate": "zentime.overrides.job_card.validate_downtime",
+        "before_submit": "zentime.overrides.job_card.validate_quality_inspection"
     },
-     "Watch Customization": {
+    "Watch Customization": {
         "after_insert": "zentime.events.log_watch_customization",
         "on_update": "zentime.events.log_watch_customization"
     },
     "Sales Order": {
         "validate": "zentime.overrides.advance_payment.calculate_advance",
-
         "before_submit": "zentime.overrides.advance_payment.validate_advance"
+    },
+    "Warranty Claim": {
+        "after_insert": "zentime.events.log_warranty_claim",
+        "on_update": "zentime.events.log_warranty_claim"
+    }
 }
 
-}
-doctype_js={
+doctype_js = {
     "Sales Order": "public/js/sales_order.js",
     "Warranty Claim": "public/js/warrantyclaim.js",
-    "Warranty Service Order": "public/js/warrantyservice.js",
-    "Warranty Rework": "public/js/warrantyrework.js"
+    "Job Card": "public/js/job_card.js"
 }

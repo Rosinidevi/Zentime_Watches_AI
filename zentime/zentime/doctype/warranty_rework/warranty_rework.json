@@ -84,8 +84,10 @@
   {
    "fieldname": "assigned_technician",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Assigned Technician",
-   "options": "Employee"
+   "options": "Employee",
+   "reqd": 1
   },
   {
    "fieldname": "repair_start_date",
@@ -127,8 +129,9 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-07 19:12:03.107056",
+ "modified": "2026-12-14 11:43:27.303782",
  "modified_by": "Administrator",
  "module": "Zentime",
  "name": "Warranty Rework",

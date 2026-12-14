@@ -1,5 +1,4 @@
 {
- "_liked_by": "[\"Administrator\"]",
  "actions": [],
  "allow_bulk_edit": 1,
  "allow_rename": 1,
@@ -10,7 +9,6 @@
  "field_order": [
   "operation",
   "workstation",
-  "technician",
   "status",
   "remarks"
  ],
@@ -24,18 +22,10 @@
    "reqd": 1
   },
   {
-   "fieldname": "technician",
-   "fieldtype": "Link",
-   "label": "Technician",
-   "options": "Employee",
-   "reqd": 1
-  },
-  {
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Pending\nIn Progress\nCompleted",
-   "reqd": 1
+   "options": "Pending\nIn Progress\nCompleted"
   },
   {
    "fieldname": "remarks",
@@ -54,8 +44,9 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-07 17:08:54.835509",
+ "modified": "2026-12-14 11:43:11.973706",
  "modified_by": "Administrator",
  "module": "Zentime",
  "name": "Warranty Repair Operation",
